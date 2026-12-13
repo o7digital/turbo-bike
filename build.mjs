@@ -1,6 +1,6 @@
 // Build the homepage from the new layout and the existing store.
 // Run "node build.mjs" and serve dist/ to preview locally.
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, readdirSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const store = readFileSync('index.html', 'utf8');
 const layout = readFileSync('home/index.html', 'utf8');
@@ -33,3 +33,13 @@ for (const path of [
     cpSync(path, 'dist/' + path, { recursive: true });
 }
 writeFileSync('dist/index.html', html);
+
+// Load the same assistant on product pages and guides. No production activation.
+if (process.env.VERCEL_ENV !== 'production') {
+    for (const file of readdirSync('dist', { recursive: true })) {
+        if (!file.endsWith('.html')) continue;
+        const path = 'dist/' + file;
+        const markup = readFileSync(path, 'utf8');
+        writeFileSync(path, markup.replace(/<\/body>/i, '<script defer src="/assets/olivia.js"></script></body>'));
+    }
+}
