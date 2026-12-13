@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- include:seo -->
+    <link rel="preload" href="/assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "SportingGoodsStore",
+            "name": "DivertiBici",
+            "url": "https://www.divertibici.com.mx/",
+            "description": "Tienda de bicicletas eléctricas premium en México: e-bikes urbanas, bicicletas eléctricas de montaña, motores, baterías y accesorios.",
+            "image": "https://www.divertibici.com.mx/og-image.jpg",
+            "priceRange": "$$",
+            "address": {
+                "@type": "PostalAddress",
+                "addressCountry": "MX"
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "¿Qué bicicleta eléctrica conviene para ciudad?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Para uso urbano conviene una e-bike con postura cómoda, buena autonomía, frenos confiables y espacio para accesorios como luces, parrilla o guardabarros. La elección final depende de distancia diaria, pendientes y presupuesto."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Qué debo revisar antes de comprar una bicicleta eléctrica?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Revisa autonomía, tipo de motor, capacidad de batería, talla, peso total, frenos, garantía, disponibilidad de refacciones y compatibilidad con accesorios."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿DivertiBici vende motores, baterías y accesorios?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Sí. DivertiBici ofrece bicicletas eléctricas, motores, baterías y accesorios para mejorar autonomía, seguridad, comodidad y desempeño."
+                    }
+                }
+            ]
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B00;
+            --primary-dark: #E55A00;
+            --secondary: #121412;
+            --accent: #232520;
+            --light: #f6f6f3;
+            --text: #333333;
+            --text-light: #666666;
+            --success: #00C853;
+            --warning: #FFD600;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(16px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            animation: slideUp 0.4s ease-out forwards;
+        }
+
+        .animate-on-scroll.delay-1 { animation-delay: 0.1s; }
+        .animate-on-scroll.delay-2 { animation-delay: 0.2s; }
+        .animate-on-scroll.delay-3 { animation-delay: 0.3s; }
+        .animate-on-scroll.delay-4 { animation-delay: 0.4s; }
+        .animate-on-scroll.delay-5 { animation-delay: 0.5s; }
+        .animate-on-scroll.delay-6 { animation-delay: 0.6s; }
+
+<!-- include:styles -->
+            .products-grid,
+            .component-grid,
+            .seo-grid,
+            .faq-grid,
+            .static-product-list {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group select {
+                width: 100%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+            .footer-bottom-links {
+                align-items: flex-start;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1300px) {
+            .products-grid,
+            .component-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--secondary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 4000;
+            animation: slideUpToast 0.3s;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideUpToast {
+            from {
+                transform: translateY(16px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 3rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .reference-box {
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .reference-number {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #e65100;
+            font-family: monospace;
+        }
+    </style>
+    <link rel="stylesheet" href="/assets/home.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a class="logo" href="#inicio" aria-label="DivertiBici, inicio"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38" fill="currentColor"><path d="M20 1h17L21 16h14L6 40l9-17H2z"/></svg><b>Diverti<span>Bici</span></b></a>
+                <button class="menu-toggle" type="button" onclick="window.turboBikeApp.toggleMobileMenu()" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="mainNav" aria-label="Principal">
+                    <ul>
+                        <li><a href="#catalogo" onclick="window.turboBikeApp.scrollToSection('catalogo'); return false;">Catálogo</a></li>
+                        <li><a href="#motores" onclick="window.turboBikeApp.scrollToSection('motores'); return false;">Motores</a></li>
+                        <li><a href="#baterias" onclick="window.turboBikeApp.scrollToSection('baterias'); return false;">Baterías</a></li>
+                        <li><a href="#guia-bicicletas-electricas" onclick="window.turboBikeApp.scrollToSection('guia-bicicletas-electricas'); return false;">Guía</a></li>
+                        <li><a href="#accesorios" onclick="window.turboBikeApp.scrollToSection('accesorios'); return false;">Accesorios</a></li>
+                        <li><a href="/about/">Nosotros</a></li>
+                    </ul>
+                </nav>
+                <div class="market" aria-label="México, precios en pesos mexicanos"><i></i> MXN</div>
+                <div class="cart-icon" onclick="window.turboBikeApp.toggleCart()" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.turboBikeApp.toggleCart(); }" role="button" tabindex="0" aria-label="Bolsa de compras">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 7h16l1 15H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Bicicletas eléctricas" tabindex="0">
+        <div class="container hero-inner">
+            <h1 class="eyebrow">Bicicletas eléctricas premium en México</h1>
+            <div class="stories" aria-live="off">
+                <div class="story active" data-hero-slide data-place="Valle de Bravo, Edo. Méx." aria-hidden="false">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="/assets/montana-mx.webp">
+                        <img src="/assets/montana.webp" width="1942" height="809" fetchpriority="high" alt="Ciclista en una bajada de montaña al atardecer">
+                    </picture>
+                    <h2>Más allá<br>del asfalto<span>.</span></h2>
+                    <p>Domina las subidas y disfruta cada bajada con una e-bike de montaña.</p>
+                </div>
+                <div class="story" data-hero-slide data-place="Paseo de la Reforma, CDMX" aria-hidden="true">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="/assets/ciudad-mx.webp">
+                        <img src="/assets/ciudad.webp" width="1942" height="809" fetchpriority="low" alt="Ciclista en una avenida arbolada de la Ciudad de México">
+                    </picture>
+                    <h2>La ciudad<br>a tu ritmo<span>.</span></h2>
+                    <p>Del trabajo al café por la ciclovía. Descubre las bicicletas eléctricas urbanas.</p>
+                </div>
+                <div class="story" data-hero-slide data-place="Sierra de Hidalgo" aria-hidden="true">
+                    <picture>
+                        <source media="(max-width: 700px)" srcset="/assets/gravel-mx.webp">
+                        <img src="/assets/gravel.webp" width="1942" height="809" fetchpriority="low" alt="Ciclista en un camino de terracería entre magueyes">
+                    </picture>
+                    <h2>Cambia<br>de rumbo<span>.</span></h2>
+                    <p>Del pavimento a la terracería con una gravel eléctrica para rodar más lejos.</p>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a class="shop" href="#catalogo">Ver catálogo <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+                <a class="finder" href="#cotizador">Encuentra tu e-bike <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 9l7 7 7-7"/></svg></a>
+            </div>
+            <div class="hero-bar">
+                <button type="button" class="previous" aria-label="Imagen anterior"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+                <button type="button" class="next" aria-label="Imagen siguiente"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+                <span id="heroNumber">01</span>
+                <div class="steps">
+                    <button type="button" data-hero-dot aria-label="Montaña" aria-pressed="true"></button>
+                    <button type="button" data-hero-dot aria-label="Ciudad" aria-pressed="false"></button>
+                    <button type="button" data-hero-dot aria-label="Gravel" aria-pressed="false"></button>
+                </div>
+                <span class="total">03</span>
+                <button type="button" class="playback" aria-label="Pausar carrusel">
+                    <svg aria-hidden="true" class="pause" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true" class="play" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M6 4l13 8-13 8Z"/></svg>
+                </button>
+                <span class="place"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg><span>Valle de Bravo, Edo. Méx.</span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section" id="cotizador">
+        <div class="container">
+            <div class="quote-panel">
+                <div class="quote-copy">
+                    <div>
+                        <span class="eyebrow">Cotizador</span>
+                        <h2>Encuentra tu e-bike</h2>
+                    </div>
+                    <p>Elige cómo te gusta rodar y cuánto quieres invertir.</p>
+                </div>
+                <div class="quote-tool" aria-label="Cotizador de bicicleta eléctrica">
+                    <div class="quote-group">
+
+                        <div class="quote-options">
+                            <button type="button" class="quote-option" data-quote-use="urban" onclick="window.turboBikeApp.applyQuote('urban')">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 21V9l7-3v15M10 21V3h8v9m-4 9v-9h7v9M1 21h22M6 12v1m0 3v1m8-10v1m4 8v1"/></svg>
+                                <strong>Ciudad</strong>
+                                <span>Traslados diarios</span>
+                            </button>
+                            <button type="button" class="quote-option" data-quote-use="emtb-full" onclick="window.turboBikeApp.applyQuote('emtb-full')">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M1 20 11 3l10 17H1ZM6 12l3 1 2-3 3 2 2-1m-2-3 3-2 6 10"/></svg>
+                                <strong>Montaña</strong>
+                                <span>Senderos y pendientes</span>
+                            </button>
+                            <button type="button" class="quote-option" data-quote-use="gravel" onclick="window.turboBikeApp.applyQuote('gravel')">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M1 10l6-6 4 5 5-6 7 7M3 22c1-5 17-5 8-10m8 10c0-5 3-7-5-10M2 14h2m16 0h2M9 21l1-1"/></svg>
+                                <strong>Gravel</strong>
+                                <span>Asfalto y terracería</span>
+                            </button>
+                            <button type="button" class="quote-option" data-quote-use="emtb-light" onclick="window.turboBikeApp.applyQuote('emtb-light')">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 21 16 8m-11 11V12L13 4a5 5 0 0 1 7 7l-3 3h-5l2 2-3 3H5Z"/></svg>
+                                <strong>Ligera</strong>
+                                <span>Menor peso y agilidad</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="quote-group">
+                        <h3>Presupuesto en MXN</h3>
+                        <div class="quote-options budget">
+                            <button type="button" class="quote-option" data-quote-budget="0-10000" onclick="window.turboBikeApp.applyQuote(null, '0-10000')">
+                                <strong>Entrada</strong>
+                                <span>Hasta $10,000 MXN.</span>
+                            </button>
+                            <button type="button" class="quote-option" data-quote-budget="10000-30000" onclick="window.turboBikeApp.applyQuote(null, '10000-30000')">
+                                <strong>Premium</strong>
+                                <span>$10,000 a $30,000 MXN.</span>
+                            </button>
+                            <button type="button" class="quote-option" data-quote-budget="30000+" onclick="window.turboBikeApp.applyQuote(null, '30000+')">
+                                <strong>Alta gama</strong>
+                                <span>Más de $30,000 MXN.</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="quote-result" aria-live="polite">
+                        <div>
+                            <strong id="quoteTitle">Selecciona tu tipo de uso</strong>
+                            <p id="quoteSummary">Te mostraremos bicicletas compatibles en el catálogo.</p>
+                        </div>
+                        <button type="button" onclick="window.turboBikeApp.applyQuoteAndScroll()">Ver resultados</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="catalogo">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Catálogo de bicicletas eléctricas</h2>
+                <p id="catalogSubtitle">Explora los modelos y compara precios en MXN</p>
+            </div>
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Categoría</label>
+                    <select id="categoryFilter" onchange="window.turboBikeApp.filterProducts(this.id)">
+                        <option value="all">Todas las categorías</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="brandFilter">Marca</label>
+                    <select id="brandFilter" onchange="window.turboBikeApp.filterProducts(this.id)">
+                        <option value="all">Todas las marcas</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priceFilter">Precio</label>
+                    <select id="priceFilter" onchange="window.turboBikeApp.filterProducts(this.id)">
+                        <option value="all">Todos los precios</option>
+                        <option value="0-10000">$0 - $10,000</option>
+                        <option value="10000-30000">$10,000 - $30,000</option>
+                        <option value="30000+">Más de $30,000</option>
+                    </select>
+                </div>
+                <button class="clear-filters" onclick="window.turboBikeApp.clearFilters()">Limpiar Filtros</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+<!-- include:featured -->
+    <section class="component-section" id="motores">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Motores</h2>
+                <p>Los mejores sistemas de asistencia eléctrica del mercado</p>
+            </div>
+            <div class="component-grid" id="motoresGrid"></div>
+        </div>
+    </section>
+
+    <section class="component-section" id="baterias">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Baterías</h2>
+                <p>Autonomía y potencia para tus aventuras</p>
+            </div>
+            <div class="component-grid" id="bateriasGrid"></div>
+        </div>
+    </section>
+
+    <section class="component-section" id="accesorios">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Accesorios</h2>
+                <p>Complementos esenciales para tu e-bike</p>
+            </div>
+            <div class="component-grid" id="accesoriosGrid"></div>
+        </div>
+    </section>
+
+<!-- include:guide -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="animate-on-scroll">
+                    <div class="footer-logo"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38" fill="currentColor"><path d="M20 1h17L21 16h14L6 40l9-17H2z"/></svg><b>Diverti<span>Bici</span></b></div>
+                    <p class="footer-text">
+                        Bicicletas eléctricas, motores, baterías y accesorios para rodar en México.
+                    </p>
+                    <div class="footer-badges">
+                        <span class="footer-badge">Precios en MXN</span>
+                        <span class="footer-badge">PayPal / OXXO / SPEI</span>
+                        <span class="footer-badge">Catálogo Premium</span>
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll delay-1">
+                    <h3 class="footer-heading">Explorar</h3>
+                    <div class="footer-links">
+                        <a class="footer-link" href="#inicio" onclick="window.turboBikeApp.scrollToSection('inicio'); return false;">Inicio</a>
+                        <a class="footer-link" href="#catalogo" onclick="window.turboBikeApp.scrollToSection('catalogo'); return false;">Catálogo</a>
+                        <a class="footer-link" href="#motores" onclick="window.turboBikeApp.scrollToSection('motores'); return false;">Motores</a>
+                        <a class="footer-link" href="#baterias" onclick="window.turboBikeApp.scrollToSection('baterias'); return false;">Baterías</a>
+                        <a class="footer-link" href="#accesorios" onclick="window.turboBikeApp.scrollToSection('accesorios'); return false;">Accesorios</a>
+                        <a class="footer-link" href="#guia-bicicletas-electricas" onclick="window.turboBikeApp.scrollToSection('guia-bicicletas-electricas'); return false;">Guía de compra</a>
+                        <a class="footer-link" href="/about/">Quiénes somos</a>
+                        <a class="footer-link" href="/bicicletas-electricas/">Bicicletas eléctricas</a>
+                        <a class="footer-link" href="/bicicletas-electricas-urbanas/">E-bikes urbanas</a>
+                        <a class="footer-link" href="/bicicletas-electricas-montana/">E-bikes de montaña</a>
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll delay-2">
+                    <h3 class="footer-heading">Compra</h3>
+                    <div class="footer-links">
+                        <span class="footer-note">Pago seguro con PayPal, OXXO Pay o transferencia bancaria.</span>
+                        <span class="footer-note">Consulta el precio de cada modelo en el catálogo.</span>
+                        <a class="footer-link" href="#catalogo" onclick="window.turboBikeApp.scrollToSection('catalogo'); return false;">Ver bicicletas disponibles</a>
+                        <a class="footer-link" href="/motores-bicicletas-electricas/">Motores para e-bike</a>
+                        <a class="footer-link" href="/baterias-bicicletas-electricas/">Baterías para e-bike</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>DivertiBici México</span>
+                <div class="footer-bottom-links">
+                    <button class="footer-legal-btn" type="button" onclick="window.turboBikeApp.openPrivacyModal()">Aviso de Privacidad</button>
+                    <a class="footer-credit" href="https://o7digital.com" target="_blank" rel="noopener noreferrer">- creado por o7digital.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<!-- include:store -->
+                const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+<!-- include:helpers -->
+                function mapWooProduct(product) {
+                    const priceData = product && product.prices ? product.prices : {};
+                    const categories = Array.isArray(product.categories) ? product.categories : [];
+                    const primaryCategory = getPrimaryBikeCategory(categories);
+                    const brandCategory = getBrandCategory(categories);
+                    const brandName = brandCategory ? brandCategory.name : guessBrandNameFromTitle(product.name);
+                    const brandSlug = brandCategory ? brandCategory.slug : slugifyText(brandName);
+                    const shortDescription = truncateText(htmlToText(product.short_description), 190);
+                    const descriptionText = truncateText(htmlToText(product.description), 240);
+                    const highlights = extractHighlightsFromHtml(product.description || product.short_description);
+                    const price = parseWooPrice(priceData.price, priceData.currency_minor_unit);
+                    const originalPrice = parseWooPrice(priceData.regular_price || priceData.price, priceData.currency_minor_unit);
+                    const image = (product.images && product.images[0] && (product.images[0].src || product.images[0].thumbnail)) || '';
+
+                    return normalizeInventoryProduct({
+                        id: product.id,
+                        name: htmlToText(product.name),
+                        category: primaryCategory ? primaryCategory.slug : 'bicicletas',
+                        categoryLabel: primaryCategory ? primaryCategory.name : 'Bicicletas',
+                        brand: brandSlug,
+                        brandSlug: brandSlug,
+                        brandName: brandName,
+                        price: price,
+                        originalPrice: originalPrice > price ? originalPrice : null,
+                        image: image,
+                        badge: originalPrice > price ? 'sale' : null,
+                        description: shortDescription || descriptionText || 'Consulta la ficha completa del producto.',
+                        fullDescription: descriptionText || shortDescription || '',
+                        highlights: highlights.length ? highlights : [brandName, primaryCategory ? primaryCategory.name : 'Bicicletas'],
+                        permalink: product.permalink || null,
+                        source: 'wordpress'
+                    });
+                }
+
+                function setCatalogMessage(title, description) {
+                    if (!elements.productsGrid) {
+                        return;
+                    }
+
+                    elements.productsGrid.innerHTML = `
+                        <div class="catalog-feedback">
+                            <strong>${escapeHtml(title)}</strong>
+                            <span>${escapeHtml(description || '')}</span>
+                        </div>
+                    `;
+                }
+
+                function updateCatalogSubtitle(message) {
+                    const subtitle = document.getElementById('catalogSubtitle');
+
+                    if (subtitle) {
+                        subtitle.textContent = message;
+                    }
+                }
+
+                function populateProductFilters(products) {
+                    const categoryFilter = document.getElementById('categoryFilter');
+                    const brandFilter = document.getElementById('brandFilter');
+
+                    if (!categoryFilter || !brandFilter) {
+                        return;
+                    }
+
+                    const currentCategory = categoryFilter.value || 'all';
+                    const currentBrand = brandFilter.value || 'all';
+
+                    const categories = products
+                        .map(function(product) {
+                            return {
+                                value: product.category,
+                                label: product.categoryLabel || getCategoryName(product.category)
+                            };
+                        })
+                        .filter(function(option) {
+                            return option.value && option.label;
+                        })
+                        .filter(function(option, index, list) {
+                            return list.findIndex(function(candidate) {
+                                return candidate.value === option.value;
+                            }) === index;
+                        })
+                        .sort(function(first, second) {
+                            return first.label.localeCompare(second.label, 'es');
+                        });
+
+                    const brands = products
+                        .map(function(product) {
+                            return {
+                                value: product.brandSlug || product.brand,
+                                label: product.brandName || getBrandName(product.brand)
+                            };
+                        })
+                        .filter(function(option) {
+                            return option.value && option.label;
+                        })
+                        .filter(function(option, index, list) {
+                            return list.findIndex(function(candidate) {
+                                return candidate.value === option.value;
+                            }) === index;
+                        })
+                        .sort(function(first, second) {
+                            return first.label.localeCompare(second.label, 'es');
+                        });
+
+                    categoryFilter.innerHTML = [
+                        '<option value="all">Todas las categorías</option>'
+                    ].concat(categories.map(function(option) {
+                        return '<option value="' + escapeHtml(option.value) + '">' + escapeHtml(option.label) + '</option>';
+                    })).join('');
+
+                    brandFilter.innerHTML = [
+                        '<option value="all">Todas las marcas</option>'
+                    ].concat(brands.map(function(option) {
+                        return '<option value="' + escapeHtml(option.value) + '">' + escapeHtml(option.label) + '</option>';
+                    })).join('');
+
+                    categoryFilter.value = categories.some(function(option) {
+                        return option.value === currentCategory;
+                    }) ? currentCategory : 'all';
+                    brandFilter.value = brands.some(function(option) {
+                        return option.value === currentBrand;
+                    }) ? currentBrand : 'all';
+                }
+
+                async function loadCatalogProducts() {
+                    catalogState.loading = true;
+                    catalogState.error = null;
+                    setCatalogMessage('Cargando catálogo', 'Buscando modelos disponibles…');
+                    updateCatalogSubtitle('Buscando modelos disponibles…');
+
+                    try {
+                        const response = await fetch('/api/catalog', {
+                            headers: {
+                                Accept: 'application/json'
+                            }
+                        });
+
+                        if (!response.ok) {
+                            throw new Error('La API devolvió ' + response.status);
+                        }
+
+                        const payload = await response.json();
+                        const products = Array.isArray(payload.products) ? payload.products.map(mapWooProduct) : [];
+
+                        if (!products.length) {
+                            throw new Error('WordPress no devolvió productos');
+                        }
+
+                        inventory = products;
+                        catalogState.loading = false;
+                        catalogState.source = 'wordpress';
+                        catalogState.fetchedAt = payload.fetchedAt || null;
+                        populateProductFilters(inventory);
+                        renderProducts();
+                    } catch (error) {
+                        console.error('No se pudo cargar el catálogo desde WordPress:', error);
+
+                        inventory = fallbackInventory.map(normalizeInventoryProduct);
+                        catalogState.loading = false;
+                        catalogState.source = 'static';
+                        catalogState.error = error.message;
+                        populateProductFilters(inventory);
+                        updateCatalogSubtitle('Catálogo de referencia · Confirma precio y disponibilidad');
+                        renderProducts();
+                    }
+                }
+
+                inventory = fallbackInventory.map(normalizeInventoryProduct);
+
+<!-- include:dialogs -->
+                function scrollToSection(sectionId) {
+                    const section = document.getElementById(sectionId);
+                    if (section) {
+                        section.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+                    }
+                }
+
+                let currentHeroSlide = 0;
+                let heroPaused = reducedMotion.matches;
+                let heroTimer;
+                let heroVisible = true;
+                const hero = document.querySelector('.hero');
+                const slides = [...hero.querySelectorAll('[data-hero-slide]')];
+                const steps = [...hero.querySelectorAll('[data-hero-dot]')];
+                const playback = hero.querySelector('.playback');
+
+                function scheduleHero() {
+                    clearTimeout(heroTimer);
+                    playback.setAttribute('aria-label', heroPaused ? 'Reproducir carrusel' : 'Pausar carrusel');
+                    hero.classList.toggle('paused', heroPaused);
+                    hero.querySelector('.stories').setAttribute('aria-live', heroPaused ? 'polite' : 'off');
+                    if (!heroPaused && heroVisible && !document.hidden) {
+                        heroTimer = setTimeout(function() {
+                            goToHeroSlide(currentHeroSlide + 1, false);
+                        }, 7500);
+                    }
+                }
+
+                function goToHeroSlide(index, manual = true) {
+                    if (manual) heroPaused = true;
+                    currentHeroSlide = (index + slides.length) % slides.length;
+                    slides.forEach(function(slide, i) {
+                        const active = i === currentHeroSlide;
+                        slide.classList.toggle('active', active);
+                        slide.setAttribute('aria-hidden', String(!active));
+                        steps[i].setAttribute('aria-pressed', String(active));
+                    });
+                    hero.querySelector('#heroNumber').textContent = String(currentHeroSlide + 1).padStart(2, '0');
+                    hero.querySelector('.place span').textContent = slides[currentHeroSlide].dataset.place;
+                    scheduleHero();
+                }
+
+                function nextHeroSlide() { goToHeroSlide(currentHeroSlide + 1); }
+                function prevHeroSlide() { goToHeroSlide(currentHeroSlide - 1); }
+
+                function initHeroSlider() {
+                    hero.querySelector('.next').addEventListener('click', nextHeroSlide);
+                    hero.querySelector('.previous').addEventListener('click', prevHeroSlide);
+                    steps.forEach((button, i) => button.addEventListener('click', () => goToHeroSlide(i)));
+                    playback.addEventListener('click', function() {
+                        heroPaused = !heroPaused;
+                        scheduleHero();
+                    });
+                    hero.addEventListener('keydown', function(event) {
+                        if (event.key === 'ArrowRight') nextHeroSlide();
+                        if (event.key === 'ArrowLeft') prevHeroSlide();
+                    });
+                    hero.addEventListener('focusin', function(event) {
+                        if (event.target.matches(':focus-visible') && !hero.contains(event.relatedTarget)) {
+                            heroPaused = true;
+                            scheduleHero();
+                        }
+                    });
+                    let start;
+                    hero.addEventListener('touchstart', function(event) {
+                        start = event.touches.length === 1 ? event.touches[0] : null;
+                    }, { passive: true });
+                    hero.addEventListener('touchend', function(event) {
+                        if (!start) return;
+                        const dx = event.changedTouches[0].clientX - start.clientX;
+                        const dy = event.changedTouches[0].clientY - start.clientY;
+                        start = null;
+                        if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.6)) {
+                            dx < 0 ? nextHeroSlide() : prevHeroSlide();
+                        }
+                    }, { passive: true });
+                    document.addEventListener('visibilitychange', scheduleHero);
+                    reducedMotion.addEventListener('change', function() {
+                        if (reducedMotion.matches) heroPaused = true;
+                        scheduleHero();
+                    });
+                    if ('IntersectionObserver' in window) {
+                        new IntersectionObserver(function(entries) {
+                            heroVisible = entries[0].isIntersecting;
+                            scheduleHero();
+                        }).observe(hero);
+                    }
+                    scheduleHero();
+                }
+
+                function renderProducts() {
+                    if (!elements.productsGrid) {
+                        return;
+                    }
+
+                    if (catalogState.loading) {
+                        setCatalogMessage('Cargando catálogo', 'Buscando modelos disponibles…');
+                        return;
+                    }
+
+                    const categoryFilter = document.getElementById('categoryFilter');
+                    const brandFilter = document.getElementById('brandFilter');
+                    const priceFilter = document.getElementById('priceFilter');
+
+                    const categoryValue = categoryFilter ? categoryFilter.value : 'all';
+                    const brandValue = brandFilter ? brandFilter.value : 'all';
+                    const priceValue = priceFilter ? priceFilter.value : 'all';
+
+                    const filteredProducts = inventory.filter(function(product) {
+                        let matchesCategory = categoryValue === 'all' || product.category === categoryValue;
+                        if (categoryValue === 'all' && quoteState.use !== 'all') {
+                            const searchableText = [
+                                product.category,
+                                product.categoryLabel,
+                                product.name,
+                                product.description,
+                                product.fullDescription
+                            ].join(' ').toLowerCase();
+                            const quoteTerms = {
+                                urban: ['urban', 'urbana', 'ciudad', 'trekking'],
+                                'emtb-full': ['emtb', 'e-mtb', 'montaña', 'mountain', 'moterra', 'levo', 'rail'],
+                                gravel: ['gravel', 'ruta', 'topstone', 'grail'],
+                                'emtb-light': ['light', 'ligera', 'sl', 'tq', 'fazua']
+                            }[quoteState.use] || [];
+                            matchesCategory = quoteTerms.some(function(term) {
+                                return searchableText.indexOf(term) !== -1;
+                            });
+                        }
+                        const matchesBrand = brandValue === 'all' || product.brandSlug === brandValue || product.brand === brandValue;
+
+                        let matchesPrice = true;
+
+                        if (priceValue === '0-10000') {
+                            matchesPrice = product.price <= 10000;
+                        } else if (priceValue === '10000-30000') {
+                            matchesPrice = product.price > 10000 && product.price <= 30000;
+                        } else if (priceValue === '30000+') {
+                            matchesPrice = product.price > 30000;
+                        }
+
+                        return matchesCategory && matchesBrand && matchesPrice;
+                    });
+
+                    if (catalogState.source === 'wordpress') {
+                        updateCatalogSubtitle(filteredProducts.length + ' de ' + inventory.length + ' modelos · Precios en MXN');
+                    }
+
+                    if (!filteredProducts.length) {
+                        setCatalogMessage('Sin resultados', 'No hay bicicletas que coincidan con los filtros seleccionados.');
+                        return;
+                    }
+
+                    elements.productsGrid.innerHTML = filteredProducts.map(function(product, index) {
+                        const productName = escapeHtml(product.name);
+                        const productImage = escapeHtml(product.image || '');
+                        const productCategory = escapeHtml(product.categoryLabel || getCategoryName(product.category));
+                        const productDescription = escapeHtml(product.description || 'Consulta la ficha del producto para más información.');
+                        const productSpecs = (product.highlights || []).map(function(item) {
+                            return '<span class="spec">' + escapeHtml(item) + '</span>';
+                        }).join('');
+
+                        return `
+                            <div class="product-card animate-on-scroll delay-${(index % 6) + 1}">
+                                ${product.badge ? `<div class="product-badge ${product.badge}">${product.badge === 'new' ? 'NUEVO' : 'OFERTA'}</div>` : ''}
+                                <div class="product-image-container">
+                                    <img
+                                        src="${productImage}"
+                                        alt="${productName}"
+                                        class="product-image"
+                                        width="640"
+                                        height="480"
+                                        loading="lazy"
+                                        decoding="async"
+                                        onerror="window.turboBikeApp.replaceImageWithFallback(this, '🚲')"
+                                    >
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">${productCategory}</div>
+                                    <h3 class="product-name">${productName}</h3>
+                                    ${productSpecs ? `<div class="product-specs">${productSpecs}</div>` : ''}
+                                    <p class="product-description">${productDescription}</p>
+                                    <div class="product-price">
+                                        <span class="current-price">$${formatAmount(product.price)} <small>MXN</small></span>
+                                        ${product.originalPrice ? `<span class="original-price">$${formatAmount(product.originalPrice)}</span>` : ''}
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="btn-add-cart" onclick="window.turboBikeApp.addToCart(${product.id})">Agregar al carrito</button>
+                                        <button class="btn-details" onclick="window.turboBikeApp.showDetails(${product.id})" aria-label="Ver detalles"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 11v5m0-9v.1M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg></button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    initScrollAnimations();
+                }
+
+                function renderMotores() {
+                    if (!elements.motoresGrid) {
+                        return;
+                    }
+
+                    elements.motoresGrid.innerHTML = motoresData.map(function(motor, index) {
+                        return `
+                            <div class="component-card animate-on-scroll delay-${(index % 6) + 1}">
+                                <div class="component-image-container">
+                                    <img
+                                        src="${motor.image}"
+                                        alt="${motor.name}"
+                                        class="component-image"
+                                        width="480"
+                                        height="360"
+                                        loading="lazy"
+                                        decoding="async"
+                                        onerror="window.turboBikeApp.replaceImageWithFallback(this, '⚡')"
+                                    >
+                                </div>
+                                <h3 class="component-name">${motor.name}</h3>
+                                <div class="component-specs">${motor.brand} • ${motor.power} • ${motor.weight}</div>
+                                <div class="component-price">$${formatAmount(motor.price)}</div>
+                                <p class="component-description">${motor.description}</p>
+                                <div style="margin-bottom: 1rem;">
+                                    ${motor.features.map(function(feature) {
+                                        return `<span class="spec" style="margin: 0.2rem; display: inline-block;">${feature}</span>`;
+                                    }).join('')}
+                                </div>
+                                <button class="btn-component" onclick="window.turboBikeApp.addComponentToCart(${motor.id}, 'motor')">Agregar al carrito</button>
+                            </div>
+                        `;
+                    }).join('');
+
+                    initScrollAnimations();
+                }
+
+                function renderBaterias() {
+                    if (!elements.bateriasGrid) {
+                        return;
+                    }
+
+                    elements.bateriasGrid.innerHTML = bateriasData.map(function(bateria, index) {
+                        return `
+                            <div class="component-card animate-on-scroll delay-${(index % 6) + 1}">
+                                <div class="component-image-container">
+                                    <img
+                                        src="${bateria.image}"
+                                        alt="${bateria.name}"
+                                        class="component-image"
+                                        width="480"
+                                        height="360"
+                                        loading="lazy"
+                                        decoding="async"
+                                        onerror="window.turboBikeApp.replaceImageWithFallback(this, '🔋')"
+                                    >
+                                </div>
+                                <h3 class="component-name">${bateria.name}</h3>
+                                <div class="component-specs">${bateria.brand} • ${bateria.capacity} • ${bateria.weight}</div>
+                                <div class="component-price">$${formatAmount(bateria.price)}</div>
+                                <p class="component-description">${bateria.description}</p>
+                                <div style="margin-bottom: 1rem;">
+                                    ${bateria.features.map(function(feature) {
+                                        return `<span class="spec" style="margin: 0.2rem; display: inline-block;">${feature}</span>`;
+                                    }).join('')}
+                                </div>
+                                <button class="btn-component" onclick="window.turboBikeApp.addComponentToCart(${bateria.id}, 'bateria')">Agregar al carrito</button>
+                            </div>
+                        `;
+                    }).join('');
+
+                    initScrollAnimations();
+                }
+
+                function renderAccesorios() {
+                    if (!elements.accesoriosGrid) {
+                        return;
+                    }
+
+                    elements.accesoriosGrid.innerHTML = accesoriosData.map(function(accesorio, index) {
+                        return `
+                            <div class="component-card animate-on-scroll delay-${(index % 6) + 1}">
+                                <div class="component-image-container">
+                                    <img
+                                        src="${accesorio.image}"
+                                        alt="${accesorio.name}"
+                                        class="component-image"
+                                        width="480"
+                                        height="360"
+                                        loading="lazy"
+                                        decoding="async"
+                                        onerror="window.turboBikeApp.replaceImageWithFallback(this, '🛠️')"
+                                    >
+                                </div>
+                                <h3 class="component-name">${accesorio.name}</h3>
+                                <div class="component-specs">${accesorio.category}</div>
+                                <div class="component-price">$${formatAmount(accesorio.price)}</div>
+                                <p class="component-description">${accesorio.description}</p>
+                                <div style="margin-bottom: 1rem;">
+                                    ${accesorio.features.map(function(feature) {
+                                        return `<span class="spec" style="margin: 0.2rem; display: inline-block;">${feature}</span>`;
+                                    }).join('')}
+                                </div>
+                                <button class="btn-component" onclick="window.turboBikeApp.addComponentToCart(${accesorio.id}, 'accesorio')">Agregar al carrito</button>
+                            </div>
+                        `;
+                    }).join('');
+
+                    initScrollAnimations();
+                }
+
+                function filterProducts(changedFilter) {
+                    if (changedFilter === 'categoryFilter') {
+                        quoteState.use = 'all';
+                    }
+                    quoteState.budget = document.getElementById('priceFilter').value;
+                    updateQuoteUi();
+                    renderProducts();
+                }
+
+                function toggleMobileMenu(forceOpen) {
+                    const nav = document.getElementById('mainNav');
+                    const button = document.querySelector('.menu-toggle');
+
+                    if (!nav || !button) {
+                        return;
+                    }
+
+                    const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !nav.classList.contains('open');
+                    nav.classList.toggle('open', shouldOpen);
+                    button.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+                    button.setAttribute('aria-label', shouldOpen ? 'Cerrar menú' : 'Abrir menú');
+                }
+
+                function initMobileMenu() {
+                    const nav = document.getElementById('mainNav');
+                    document.addEventListener('keydown', function(event) {
+                        if (event.key === 'Escape' && nav?.classList.contains('open')) {
+                            toggleMobileMenu(false);
+                            document.querySelector('.menu-toggle').focus();
+                        }
+                    });
+                    document.addEventListener('click', function(event) {
+                        if (!event.target.closest('#mainNav, .menu-toggle')) toggleMobileMenu(false);
+                    });
+
+                    if (!nav) {
+                        return;
+                    }
+
+                    nav.querySelectorAll('a').forEach(function(link) {
+                        link.addEventListener('click', function() {
+                            toggleMobileMenu(false);
+                        });
+                    });
+                }
+
+                function updateQuoteUi() {
+                    document.querySelectorAll('[data-quote-use]').forEach(function(button) {
+                        button.classList.toggle('active', button.getAttribute('data-quote-use') === quoteState.use);
+                        button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+                    });
+
+                    document.querySelectorAll('[data-quote-budget]').forEach(function(button) {
+                        button.classList.toggle('active', button.getAttribute('data-quote-budget') === quoteState.budget);
+                        button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+                    });
+
+                    const title = document.getElementById('quoteTitle');
+                    const summary = document.getElementById('quoteSummary');
+                    const useLabel = {
+                        'urban': 'bicicleta eléctrica urbana',
+                        'emtb-full': 'e-bike de montaña',
+                        'gravel': 'bicicleta eléctrica gravel',
+                        'emtb-light': 'e-bike ligera',
+                        'all': 'bicicleta eléctrica'
+                    }[quoteState.use] || 'bicicleta eléctrica';
+                    const budgetLabel = {
+                        '0-10000': 'hasta $10,000 MXN',
+                        '10000-30000': 'entre $10,000 y $30,000 MXN',
+                        '30000+': 'de alta gama',
+                        'all': 'sin límite de presupuesto'
+                    }[quoteState.budget] || 'sin límite de presupuesto';
+
+                    if (title) {
+                        title.textContent = quoteState.use === 'all' ? 'Todas las bicicletas' : useLabel.charAt(0).toUpperCase() + useLabel.slice(1);
+                    }
+                    if (summary) {
+                        summary.textContent = budgetLabel.charAt(0).toUpperCase() + budgetLabel.slice(1);
+                    }
+                }
+
+                function applyQuote(use, budget) {
+                    if (use) {
+                        quoteState.use = use;
+                    }
+                    if (budget) {
+                        quoteState.budget = budget;
+                    }
+
+                    const categoryFilter = document.getElementById('categoryFilter');
+                    const priceFilter = document.getElementById('priceFilter');
+
+                    if (categoryFilter) {
+                        const hasCategory = Array.from(categoryFilter.options).some(function(option) {
+                            return option.value === quoteState.use;
+                        });
+                        categoryFilter.value = hasCategory ? quoteState.use : 'all';
+                    }
+                    if (priceFilter) {
+                        priceFilter.value = quoteState.budget;
+                    }
+
+                    updateQuoteUi();
+                    renderProducts();
+                }
+
+                function applyQuoteAndScroll() {
+                    applyQuote(null, null);
+                    scrollToSection('catalogo');
+                }
+
+                function clearFilters() {
+                    const categoryFilter = document.getElementById('categoryFilter');
+                    const brandFilter = document.getElementById('brandFilter');
+                    const priceFilter = document.getElementById('priceFilter');
+
+                    if (categoryFilter) {
+                        categoryFilter.value = 'all';
+                    }
+                    if (brandFilter) {
+                        brandFilter.value = 'all';
+                    }
+                    if (priceFilter) {
+                        priceFilter.value = 'all';
+                    }
+                    quoteState.use = 'all';
+                    quoteState.budget = 'all';
+                    updateQuoteUi();
+
+                    renderProducts();
+                }
+
+<!-- include:checkout -->
